@@ -1,126 +1,126 @@
 # Sauron — Network Intelligence Ecosystem
 
-Sauron é um ecossistema de inteligência de redes construído por mim como parte
-da equipe de Network Engineering da Azion. Ele reúne informações de diferentes
-fontes para transformar dados distribuídos em contexto operacional e apoiar
-decisões de engenharia.
+Sauron is a network intelligence ecosystem built by me as part of Azion's
+Network Engineering team. It brings information from multiple sources together
+to transform distributed data into operational context and support engineering
+decisions.
 
-Mais do que monitorar disponibilidade, o Sauron ajuda a responder perguntas
-como:
+More than monitoring availability, Sauron helps answer questions such as:
 
-- O que aconteceu?
-- Quando aconteceu?
-- Qual caminho de rede foi utilizado?
-- O evento está relacionado a tráfego, roteamento, proteção DDoS ou plano de controle?
-- Como os equipamentos de rede estão se comportando?
-- Qual informação direta dos equipamentos confirma o diagnóstico?
-- O problema está no plano de dados ou no plano de controle?
-- Como o restante da Internet vê nossos prefixos?
-- Como usuários e regiões experimentam nossos serviços?
+- What happened?
+- When did it happen?
+- Which network path was used?
+- Is the event related to traffic, routing, DDoS protection, or the control plane?
+- How are network devices behaving?
+- Which direct information from the devices confirms the diagnosis?
+- Is the issue in the data plane or the control plane?
+- How does the rest of the Internet see our prefixes?
+- How do users and regions experience our services?
 
-Todos os dados exibidos nos screenshots são simulados e não representam o estado
-real de produção.
+All data displayed in the screenshots is simulated and does not represent the
+actual production environment.
 
-## Por que o Sauron existe
+## Why Sauron Exists
 
-Operar uma rede distribuída não significa apenas coletar métricas. O desafio é
-conectar perspectivas diferentes e transformar sinais isolados em conhecimento:
+Operating a distributed network does not only mean collecting metrics. The
+challenge is to connect different perspectives and transform isolated signals
+into knowledge:
 
-- visão global do roteamento BGP;
-- comportamento do tráfego;
-- segurança do roteamento e exposição na Internet;
-- detecção e análise de ataques DDoS;
-- qualidade de caminhos SD-WAN;
-- eventos de equipamentos e estatísticas do plano de controle;
-- observabilidade externa de DNS e HTTP;
-- falhas globais e interrupções de serviços;
-- topologias interativas e proximidade geográfica.
+- global BGP routing visibility;
+- traffic behavior;
+- routing security and Internet exposure;
+- DDoS detection and analysis;
+- SD-WAN path quality;
+- device events and control-plane statistics;
+- external DNS and HTTP observability;
+- global failures and service outages;
+- interactive topologies and geographic proximity.
 
-O objetivo é reduzir o tempo de investigação e oferecer uma visão mais
-contextual do comportamento da rede.
+The goal is to reduce investigation time and provide a more contextual view of
+network behavior.
 
-## Capacidades principais
+## Core Capabilities
 
-| Área | O que a plataforma permite observar |
+| Area | What the platform enables teams to observe |
 |---|---|
-| **BGP Path Analysis** | Mudanças de AS-PATH, anúncios, retiradas, perspectiva de coletores e comportamento histórico do roteamento. |
-| **Traffic Flows** | Distribuição de tráfego por ASN, prefixo, operadora, PoP, interface e período. |
-| **DDoS Protection** | Linhas do tempo de detecção e mitigação, assinaturas, principais origens, padrões históricos e proximidade dos thresholds. |
-| **Network Radar** | Hijacks, route leaks, anúncios RPKI inválidos, amplificadores, serviços expostos e eventos de reputação. |
-| **Internet / Service Outages** | Falhas globais e interrupções de serviços integradas por IODA e Downdetector. |
-| **Network Topology** | Representação interativa de switches, servidores, transit providers, peerings, IXs, scrubbing e redundância. |
-| **Troubleshooting NetOps** | Consultas diretas em equipamentos de rede para apoiar investigação, diagnóstico e validação operacional. |
-| **Global View** | Medições externas de DNS e HTTP, comparação de regiões, latência e decomposição do tempo de resposta. |
-| **SD-WAN / IDPF** | Qualidade de caminhos, perda, latência, jitter, SLA e histórico de decisões. |
-| **Syslog & CoPP** | Eventos de equipamentos, mudanças de controle, BGP, links, LAGs e atividade do plano de controle. |
-| **Routing & Proximity** | Relação entre localização, tráfego, PoP atendido e latência observada. |
+| **BGP Path Analysis** | AS-PATH changes, announcements, withdrawals, collector perspectives, and historical routing behavior. |
+| **Traffic Flows** | Traffic distribution by ASN, prefix, carrier, PoP, interface, and time period. |
+| **DDoS Protection** | Detection and mitigation timelines, attack signatures, top talkers, historical patterns, and proximity to thresholds. |
+| **Network Radar** | Hijacks, route leaks, RPKI-invalid announcements, amplifiers, exposed services, and reputation events. |
+| **Internet / Service Outages** | Global failures and service interruptions integrated through IODA and Downdetector. |
+| **Network Topology** | Interactive representation of switches, servers, transit providers, peerings, IXs, scrubbing, and redundancy. |
+| **NetOps Troubleshooting** | Direct queries to network devices to support investigation, diagnosis, and operational validation. |
+| **Global View** | External DNS and HTTP measurements, regional comparisons, latency, and response-time breakdowns. |
+| **SD-WAN / IDPF** | Path quality, packet loss, latency, jitter, SLA, and decision history. |
+| **Syslog & CoPP** | Device events, control changes, BGP, links, LAGs, and control-plane activity. |
+| **Routing & Proximity** | Relationship between location, traffic, the PoP serving the traffic, and observed latency. |
 
-## Uma visão operacional unificada
+## A Unified Operational View
 
 ```mermaid
 flowchart LR
-    A[Routing & BGP] --> E[Contexto operacional]
+    A[Routing & BGP] --> E[Operational context]
     B[Traffic & flows] --> E
     C[DDoS & security] --> E
     D[Topology & control plane] --> E
     F[External DNS & HTTP] --> E
-    E --> G[Investigação mais rápida]
-    E --> H[Decisões de engenharia]
-    E --> I[Comparação entre perspectivas]
+    E --> G[Faster investigation]
+    E --> H[Engineering decisions]
+    E --> I[Comparison across perspectives]
 ```
 
-O Sauron foi pensado para permitir que uma investigação comece em uma
-perspectiva e avance para outras fontes sem perder o contexto. Por exemplo,
-uma mudança inesperada no tráfego pode ser analisada junto ao roteamento BGP,
-aos eventos dos equipamentos e às informações de proteção DDoS.
+Sauron is designed to let an investigation start from one perspective and move
+across other sources without losing context. For example, an unexpected traffic
+change can be analyzed alongside BGP routing, device events, and DDoS protection
+information.
 
-Eventos ocorrendo ao mesmo tempo não são automaticamente tratados como
-causa e efeito. O valor está em disponibilizar as perspectivas necessárias para
-investigar a relação entre eles.
+Events occurring at the same time are not automatically treated as cause and
+effect. The value is in making the perspectives needed to investigate their
+relationship available.
 
-## Usos típicos
+## Typical Uses
 
-### Investigação de incidentes
+### Incident Investigation
 
-Correlacionar sinais de tráfego, BGP, Syslog, plano de controle e DDoS para
-entender o que ocorreu e em qual ordem.
+Correlate traffic, BGP, Syslog, control-plane, and DDoS signals to understand
+what happened and in which order.
 
-### Troubleshooting em equipamentos
+### Device Troubleshooting
 
-Consultar diretamente equipamentos de rede para validar estados, interfaces,
-sessões, rotas e outras informações relevantes durante uma investigação.
+Query network devices directly to validate states, interfaces, sessions, routes,
+and other relevant information during an investigation.
 
-### Engenharia de tráfego
+### Traffic Engineering
 
-Analisar distribuição de tráfego, transit providers, PoPs, caminhos globais e
-proximidade geográfica para avaliar estratégias de peering e expansão.
+Analyze traffic distribution, transit providers, PoPs, global paths, and
+geographic proximity to evaluate peering and network expansion strategies.
 
-### Segurança de roteamento
+### Routing Security
 
-Investigar hijacks, route leaks, anúncios RPKI inválidos e mudanças inesperadas
-de prefixos.
+Investigate hijacks, route leaks, RPKI-invalid announcements, and unexpected
+prefix changes.
 
-### Proteção DDoS
+### DDoS Protection
 
-Compreender o comportamento antes, durante e depois de ataques, além de
-avaliar eventos que se aproximaram dos thresholds sem desencadear mitigação.
+Understand behavior before, during, and after attacks, and evaluate events that
+approached thresholds without triggering mitigation.
 
-### Observabilidade externa
+### External Observability
 
-Entender como serviços são percebidos por usuários em diferentes regiões,
-operadoras e ambientes de conectividade.
+Understand how services are perceived by users across regions, carriers, and
+connectivity environments.
 
-### Topologia e redundância
+### Topology and Redundancy
 
-Visualizar a arquitetura de rede, caminhos, redundâncias e pontos de atenção
-de forma interativa.
+Visualize network architecture, paths, redundancy, and areas of attention
+interactively.
 
-## Integrações apresentadas
+## Presented Integrations
 
-O ecossistema foi desenhado para combinar iniciativas públicas e fontes
-internas, incluindo:
+The ecosystem is designed to combine public initiatives and internal sources,
+including:
 
-- RIPE RIS e RIPE Atlas;
+- RIPE RIS and RIPE Atlas;
 - RouteViews;
 - PeeringDB;
 - BGPalerter;
@@ -134,26 +134,26 @@ internas, incluindo:
 - Downdetector;
 - Prometheus;
 - Metabase;
-- soluções desenvolvidas internamente.
+- internally developed solutions.
 
-A apresentação pública não inclui detalhes de implementação, consultas,
-credenciais, endpoints, regras operacionais ou mecanismos internos.
+The public presentation does not include implementation details, queries,
+credentials, endpoints, operational rules, or internal mechanisms.
 
-## Galeria
+## Gallery
 
-### Entrada do Sauron
+### Sauron Entry
 
-![Entrada do Sauron](assets/screenshots/sauron-entry.jpeg)
+![Sauron entry](assets/screenshots/sauron-entry.jpeg)
 
-### Visão geral
+### Overview
 
-![Dashboard do Sauron](assets/screenshots/g1-dashboard.png)
+![Sauron dashboard](assets/screenshots/g1-dashboard.png)
 
-### Análise global de BGP
+### Global BGP Analysis
 
-![Legenda e contexto do grafo BGP](assets/screenshots/b1-bgp-legenda.png)
+![BGP graph legend and context](assets/screenshots/b1-bgp-legenda.png)
 
-![Detalhes de interconexão IX no grafo BGP](assets/screenshots/b2-bgp-hover-ix.png)
+![IX interconnection details in the BGP graph](assets/screenshots/b2-bgp-hover-ix.png)
 
 ![BGP Path Analysis](assets/screenshots/b3-bgp-monitor.png)
 
@@ -161,11 +161,11 @@ credenciais, endpoints, regras operacionais ou mecanismos internos.
 
 ![Traffic Flows](assets/screenshots/f1-traffic-flows.png)
 
-### Proteção DDoS
+### DDoS Protection
 
 ![DDoS Protection](assets/screenshots/d1-ddos-mitigacao.png)
 
-### Topologia de rede
+### Network Topology
 
 ![Network Topology](assets/screenshots/t1-topologia-mia.png)
 
@@ -173,7 +173,7 @@ credenciais, endpoints, regras operacionais ou mecanismos internos.
 
 ![Syslog](assets/screenshots/y1-syslog.png)
 
-### Observabilidade externa
+### External Observability
 
 ![DNS](assets/screenshots/n1-dns.png)
 
@@ -195,22 +195,22 @@ credenciais, endpoints, regras operacionais ou mecanismos internos.
 
 ![Routing & Proximity](assets/screenshots/e1-edge-routing.png)
 
-## Próximo passo: Network Insights
+## Next Step: Network Insights
 
-A base de dados e as perspectivas consolidadas abrem caminho para o próximo
-estágio do Sauron: Network Insights.
+The data foundation and consolidated perspectives create the path for the next
+stage of Sauron: Network Insights.
 
-A direção é explorar:
+The direction is to explore:
 
-- correlação de eventos;
-- reconhecimento de padrões;
-- análise contextual;
-- apoio à tomada de decisão de engenharia.
+- event correlation;
+- pattern recognition;
+- contextual analysis;
+- support for engineering decisions.
 
-## Série publicada no LinkedIn
+## LinkedIn Series
 
-A série de posts apresenta os componentes do Sauron com foco em valor,
-experiência de uso e desafios de engenharia:
+The post series presents Sauron components with a focus on value, user
+experience, and engineering challenges:
 
 - [Sauron — Building a Network Intelligence Ecosystem](https://www.linkedin.com/feed/update/urn:li:activity:7539758299605311488/)
 - [Sauron — SD-WAN & Inter-Datacenter Path Fabric](https://www.linkedin.com/feed/update/urn:li:activity:7539771360718450688/)
@@ -224,17 +224,17 @@ experiência de uso e desafios de engenharia:
 - [Sauron — Syslog through Loki](https://www.linkedin.com/feed/update/urn:li:activity:7541095309548937216/)
 - [Sauron — Looking Beyond the Data Plane](https://www.linkedin.com/feed/update/urn:li:activity:7541209772386152449/)
 
-## Escopo deste repositório
+## Repository Scope
 
-Este repositório existe para apresentar o projeto e sua excelência. Ele
-intencionalmente não contém:
+This repository exists to present the project and its excellence. It
+intentionally does not contain:
 
-- código-fonte do Sauron;
-- configurações de produção;
-- credenciais ou tokens;
-- endpoints internos;
-- consultas, regras ou algoritmos operacionais;
-- documentação de implantação;
-- dados reais de produção.
+- Sauron source code;
+- production configurations;
+- credentials or tokens;
+- internal endpoints;
+- operational queries, rules, or algorithms;
+- deployment documentation;
+- real production data.
 
-O projeto interno permanece privado e sob responsabilidade da Azion.
+The internal project remains private and under Azion's responsibility.
