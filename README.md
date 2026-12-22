@@ -141,11 +141,19 @@ credenciais, endpoints, regras operacionais ou mecanismos internos.
 
 ## Galeria
 
+### Entrada do Sauron
+
+![Entrada do Sauron](assets/screenshots/sauron-entry.jpeg)
+
 ### Visão geral
 
 ![Dashboard do Sauron](assets/screenshots/g1-dashboard.png)
 
 ### Análise global de BGP
+
+![Legenda e contexto do grafo BGP](assets/screenshots/b1-bgp-legenda.png)
+
+![Detalhes de interconexão IX no grafo BGP](assets/screenshots/b2-bgp-hover-ix.png)
 
 ![BGP Path Analysis](assets/screenshots/b3-bgp-monitor.png)
 
