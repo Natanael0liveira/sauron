@@ -1,13 +1,9 @@
 # Sauron — Network Intelligence Ecosystem
 
-> **Repositório público de apresentação.** Este projeto apresenta o propósito,
-> os usos e o valor do Sauron. O código-fonte, configurações, credenciais,
-> integrações operacionais e mecanismos internos permanecem privados.
-
-Sauron é um ecossistema de inteligência de redes desenvolvido pela equipe de
-Network Engineering da Azion. Ele reúne informações de diferentes fontes para
-transformar dados distribuídos em contexto operacional e apoiar decisões de
-engenharia.
+Sauron é um ecossistema de inteligência de redes construído por mim como parte
+da equipe de Network Engineering da Azion. Ele reúne informações de diferentes
+fontes para transformar dados distribuídos em contexto operacional e apoiar
+decisões de engenharia.
 
 Mais do que monitorar disponibilidade, o Sauron ajuda a responder perguntas
 como:
@@ -16,6 +12,9 @@ como:
 - Quando aconteceu?
 - Qual caminho de rede foi utilizado?
 - O evento está relacionado a tráfego, roteamento, proteção DDoS ou plano de controle?
+- Como os equipamentos de rede estão se comportando?
+- Qual informação direta dos equipamentos confirma o diagnóstico?
+- O problema está no plano de dados ou no plano de controle?
 - Como o restante da Internet vê nossos prefixos?
 - Como usuários e regiões experimentam nossos serviços?
 
@@ -34,6 +33,7 @@ conectar perspectivas diferentes e transformar sinais isolados em conhecimento:
 - qualidade de caminhos SD-WAN;
 - eventos de equipamentos e estatísticas do plano de controle;
 - observabilidade externa de DNS e HTTP;
+- falhas globais e interrupções de serviços;
 - topologias interativas e proximidade geográfica.
 
 O objetivo é reduzir o tempo de investigação e oferecer uma visão mais
@@ -47,7 +47,9 @@ contextual do comportamento da rede.
 | **Traffic Flows** | Distribuição de tráfego por ASN, prefixo, operadora, PoP, interface e período. |
 | **DDoS Protection** | Linhas do tempo de detecção e mitigação, assinaturas, principais origens, padrões históricos e proximidade dos thresholds. |
 | **Network Radar** | Hijacks, route leaks, anúncios RPKI inválidos, amplificadores, serviços expostos e eventos de reputação. |
+| **Internet / Service Outages** | Falhas globais e interrupções de serviços integradas por IODA e Downdetector. |
 | **Network Topology** | Representação interativa de switches, servidores, transit providers, peerings, IXs, scrubbing e redundância. |
+| **Troubleshooting NetOps** | Consultas diretas em equipamentos de rede para apoiar investigação, diagnóstico e validação operacional. |
 | **Global View** | Medições externas de DNS e HTTP, comparação de regiões, latência e decomposição do tempo de resposta. |
 | **SD-WAN / IDPF** | Qualidade de caminhos, perda, latência, jitter, SLA e histórico de decisões. |
 | **Syslog & CoPP** | Eventos de equipamentos, mudanças de controle, BGP, links, LAGs e atividade do plano de controle. |
@@ -82,6 +84,11 @@ investigar a relação entre eles.
 
 Correlacionar sinais de tráfego, BGP, Syslog, plano de controle e DDoS para
 entender o que ocorreu e em qual ordem.
+
+### Troubleshooting em equipamentos
+
+Consultar diretamente equipamentos de rede para validar estados, interfaces,
+sessões, rotas e outras informações relevantes durante uma investigação.
 
 ### Engenharia de tráfego
 
@@ -124,6 +131,7 @@ internas, incluindo:
 - FastNetMon;
 - Loki;
 - IODA;
+- Downdetector;
 - Prometheus;
 - Metabase;
 - soluções desenvolvidas internamente.
